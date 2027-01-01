@@ -1,24 +1,22 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Drupal\osu_tours\Plugin\Block;
 
+use Drupal\Core\Block\Attribute\Block;
 use Drupal\Core\Block\BlockBase;
-use Drupal\Core\Session\AccountInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
-use Drupal\Core\Link;
-use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
-use Symfony\Component\DependencyInjection\ContainerInterface;
-use Drupal\Core\Routing\RouteMatchInterface;
 
 /**
  * Provides a block that displays role-based tour links.
- *
- * @Block(
- *   id = "role_based_tours_block",
- *   admin_label = @Translation("Role-Based Tours Block"),
- *   category = @Translation("OSU Tours")
- * )
  */
+#[Block(
+  id: 'role_based_tours_block',
+  admin_label: new TranslatableMarkup('Role-Based Tours Block'),
+  category: new TranslatableMarkup('OSU Tours'),
+)]
 class RoleBasedToursBlock extends BlockBase {
 
   /**
@@ -66,7 +64,7 @@ class RoleBasedToursBlock extends BlockBase {
         if (array_intersect($user_roles, array_map('strtolower', $tour['roles']))) {
           $grouped_links[$category][] = [
             'title' => $tour['title'],
-            'url' => \Drupal\Core\Url::fromUserInput($tour['path'])->toString(),
+            'url' => Url::fromUserInput($tour['path'])->toString(),
           ];
         }
       }
