@@ -3,4 +3,4 @@ services:
     autowire: true
     autoconfigure: true
 
-  \Drupal\osu_tours\Hook\OsuToursHooks: {}
+  Drupal\osu_tours\Hook\OsuToursHooks: {}
